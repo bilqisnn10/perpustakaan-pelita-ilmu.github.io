@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpustakaan Pelita Ilmu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <h1 class="judul-besar">PERPUSTAKAAN<br>PELITA ILMU</h1>
+  <div class="login-wrap">
+    <div class="login-kiri">
+      <img src="assets web/logo-smk.png.jpg" alt=""
+      <div class="label-putih">HALOOOO</b><br>perpustakaan<br>pelita ilmu</div>
+    </div>
+    <form class="login-kanan" id="form-login">
+      <h2>LOGIN</h2>
+      <input id="l-user" class="pil" placeholder="USERNAME" autocomplete="username">
+      <div class="pw"><input id="l-pass" class="pil" type="password" placeholder="PASSWORD" autocomplete="current-password">
+        <button type="button" class="mata" id="btn-mata" aria-label="Tampilkan password"><i data-i="eye"></i></button></div>
+      <p id="l-err" class="err" hidden>Username atau password salah.</p>
+      <button class="btn" type="submit">LOGIN</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APLIKASI ============ -->
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="brand"><img src="assets web/logo-smk.png.jpg" alt=""><span>PERPUSTAKAAN<br>PELITA ILMU</span></div>
+    <nav>
+      <a data-p="dashboard" class="on"><i data-i="home"></i>Dashboard</a>
+      <a data-p="buku"><i data-i="book"></i>Data Buku</a>
+      <a data-p="anggota"><i data-i="user"></i>Data Anggota</a>
+      <a data-p="pinjam"><i data-i="doc"></i>Peminjaman</a>
+      <a data-p="kembali"><i data-i="back"></i>Pengembalian</a>
+      <a data-p="laporan"><i data-i="chart"></i>Laporan</a>
+      <a data-p="atur"><i data-i="gear"></i>Pengaturan</a>
+      <a id="nav-logout"><i data-i="out"></i>Logout</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button id="btn-menu" aria-label="Menu"><i data-i="menu"></i></button>
+      <div class="admin"><i data-i="user"></i><span id="nama-admin">Admin</span></div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="page on" id="p-dashboard">
+      <h1>Dashboard</h1>
+      <div class="stats">
+        <div class="stat"><i data-i="book"></i><div><small>TOTAL BUKU</small><b id="s-buku">0</b><span>Buku</span></div></div>
+        <div class="stat"><i data-i="users"></i><div><small>TOTAL ANGGOTA</small><b id="s-anggota">0</b><span>Anggota</span></div></div>
+        <div class="stat"><i data-i="clip"></i><div><small>BUKU DIPINJAM</small><b id="s-pinjam">0</b><span>Buku</span></div></div>
+        <div class="stat"><i data-i="check" class="hijau"></i><div><small>BUKU TERSEDIA</small><b id="s-tersedia">0</b><span>Buku</span></div></div>
+      </div>
+      <div class="dua">
+        <div class="card sampul-baris" id="d-sampul"></div>
+        <div class="card"><div class="baris-judul"><h3>Peminjaman Terbaru</h3><a class="link" data-go="pinjam">Lihat Semua</a></div><div id="d-terbaru"></div></div>
+      </div>
+    </section>
+
+    <!-- Data Buku -->
+    <section class="page" id="p-buku">
+      <div class="baris-judul"><h1>Data Buku</h1><button class="btn" id="btn-tambah-buku">+ Tambah Buku</button></div>
+      <div class="cari"><input id="q-buku" placeholder="Cari judul / penulis..."><i data-i="search"></i></div>
+      <div class="tabel-wrap"><table><thead><tr><th>No</th><th>Cover</th><th>Judul Buku</th><th>Penulis</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="t-buku"></tbody></table></div>
+    </section>
+
+    <!-- Data Anggota -->
+    <section class="page" id="p-anggota">
+      <div class="baris-judul"><h1>Data Anggota</h1><button class="btn" id="btn-tambah-anggota">+ Tambah Anggota</button></div>
+      <div class="cari"><input id="q-anggota" placeholder="Cari nama / NIS / kelas..."><i data-i="search"></i></div>
+      <div class="tabel-wrap"><table><thead><tr><th>No</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="t-anggota"></tbody></table></div>
+    </section>
+
+    <!-- Peminjaman -->
+    <section class="page" id="p-pinjam">
+      <div class="baris-judul"><h1>Peminjaman Buku</h1><button class="btn" id="btn-baru">+ Peminjaman Baru</button></div>
+      <div class="form-grid">
+        <label>ID Peminjaman<input id="pj-id" class="pil" readonly></label>
+        <label>Tanggal Pinjam<input id="pj-pinjam" class="pil" type="date"></label>
+        <label>Anggota<select id="pj-anggota" class="pil"></select></label>
+        <label>Buku<select id="pj-buku" class="pil"></select></label>
+        <label>Tanggal Kembali<input id="pj-kembali" class="pil" type="date"></label>
+        <label>Keterangan<input id="pj-ket" class="pil" placeholder="-"></label>
+      </div>
+      <div class="kanan"><button class="btn" id="btn-simpan-pinjam">Simpan</button></div>
+      <div class="baris-judul"><h2>Riwayat Peminjaman</h2><a class="link" id="lihat-semua">Lihat Semua</a></div>
+      <div class="tabel-wrap"><table><thead><tr><th>No</th><th>ID Pinjam</th><th>Anggota</th><th>Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th></tr></thead><tbody id="t-pinjam"></tbody></table></div>
+    </section>
+
+    <!-- Pengembalian -->
+    <section class="page" id="p-kembali">
+      <h1>Pengembalian Buku</h1>
+      <label class="blok">ID Peminjaman
+        <span class="inline"><input id="kb-id" class="pil" placeholder="Masukkan ID Pinjam....."><button class="btn" id="btn-cari">Cari</button></span></label>
+      <h2>Detail Peminjaman</h2>
+      <dl class="detail" id="kb-detail"><p class="redup">Cari ID peminjaman terlebih dahulu.</p></dl>
+      <div class="form-grid satu">
+        <label>Tanggal Kembali Aktual<input id="kb-aktual" class="pil" type="date"></label>
+        <label>Keterangan<input id="kb-ket" class="pil" placeholder="-"></label>
+      </div>
+      <button class="btn" id="btn-proses">Proses Pengembalian</button>
+    </section>
+
+    <!-- Laporan -->
+    <section class="page" id="p-laporan">
+      <h1>Laporan Peminjaman</h1>
+      <h3>Filter Laporan</h3>
+      <div class="form-grid">
+        <label>Dari Tanggal<input id="lp-dari" class="pil" type="date"></label>
+        <label>Sampai Tanggal<input id="lp-sampai" class="pil" type="date"></label>
+      </div>
+      <button class="btn" id="btn-tampil">Tampilkan</button>
+      <h2>Hasil Laporan</h2>
+      <div class="tabel-wrap"><table><thead><tr><th>No</th><th>ID Pinjam</th><th>Tanggal</th><th>Anggota</th><th>Buku</th><th>Status</th></tr></thead><tbody id="t-laporan"></tbody></table></div>
+    </section>
+
+    <!-- Pengaturan -->
+    <section class="page" id="p-atur">
+      <h1>Pengaturan</h1>
+      <div class="dua rata">
+        <div class="card">
+          <h3>Informasi Akun</h3>
+          <div class="akun">
+            <div class="profil"><div class="avatar"><i data-i="user"></i></div><b id="ak-nama"></b><span id="ak-user"></span></div>
+            <div class="form-grid satu">
+              <label>Nama Lengkap<input id="at-nama" class="pil abu"></label>
+              <label>Username<input id="at-user" class="pil abu"></label>
+              <label>Email<input id="at-email" class="pil abu" type="email"></label>
+              <label>No. HP<input id="at-hp" class="pil abu"></label>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Ubah Password</h3>
+          <div class="form-grid satu">
+            <label>Password Lama<input id="pw-lama" class="pil abu" type="password" placeholder="Masukkan password lama"></label>
+            <label>Password Baru<input id="pw-baru" class="pil abu" type="password" placeholder="Masukkan password baru"></label>
+            <label>Konfirmasi Password Baru<input id="pw-konf" class="pil abu" type="password" placeholder="Konfirmasi password baru"></label>
+          </div>
+        </div>
+      </div>
+      <div class="card baris-tema">
+        <div><h3>Pengaturan Tampilan</h3>
+          <div class="tema"><b>Tema Aplikasi</b>
+            <label><input type="radio" name="tema" value="light" checked> Terang</label>
+            <label><input type="radio" name="tema" value="dark"> Gelap</label></div></div>
+        <div class="aksi"><button class="btn abu" id="btn-batal-atur">Batal</button><button class="btn" id="btn-simpan-atur">Simpan Perubahan</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="m-buku"><div class="kotak">
+  <h3 id="mb-judul">Tambah Buku</h3>
+  <div class="cover-box" id="mb-cover"><img id="mb-img" alt="" hidden><span id="mb-ph">Klik untuk pilih sampul</span></div>
+  <input id="mb-file" type="file" accept="image/*" hidden>
+  <button type="button" class="link merah" id="mb-hapus-cover" hidden>Hapus sampul</button>
+  <label>Judul Buku<input id="mb-jd" class="pil abu" placeholder="Contoh: Bumi Manusia"></label>
+  <label>Penulis<input id="mb-pn" class="pil abu" placeholder="Contoh: Pramoedya Ananta Toer"></label>
+  <div class="dua-kolom"><label>Tahun Terbit<input id="mb-th" class="pil abu" type="number" placeholder="2024"></label>
+  <label>Stok<input id="mb-st" class="pil abu" type="number" min="0" placeholder="1"></label></div>
+  <div class="aksi"><button class="btn abu" data-tutup>Batal</button><button class="btn" id="mb-simpan">Simpan Buku</button></div>
+</div></div>
+
+<div class="modal" id="m-anggota"><div class="kotak">
+  <h3 id="ma-judul">Tambah Anggota</h3>
+  <label>NIS<input id="ma-nis" class="pil abu" placeholder="Contoh: 17102"></label>
+  <label>Nama<input id="ma-nama" class="pil abu" placeholder="Nama lengkap"></label>
+  <label>Kelas<input id="ma-kelas" class="pil abu" placeholder="Contoh: XII TJKT 2"></label>
+  <div class="aksi"><button class="btn abu" data-tutup>Batal</button><button class="btn" id="ma-simpan">Simpan Anggota</button></div>
+</div></div>
+
+<div class="modal" id="m-konfirm"><div class="kotak tengah">
+  <div class="tanya"><i data-i="question"></i></div>
+  <h3 class="garis">KONFIRMASI</h3>
+  <p id="kf-teks"></p>
+  <div class="aksi tengah"><button class="btn putih" data-tutup>Batal</button><button class="btn hitam" id="kf-ya"><i data-i="out"></i><span id="kf-label">Ya</span></button></div>
+  <p class="info" id="kf-info" hidden><i data-i="info"></i>Setelah logout, Anda akan kembali ke halaman login.</p>
+</div></div>
+
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

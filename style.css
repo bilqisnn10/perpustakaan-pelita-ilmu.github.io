@@ -1,0 +1,142 @@
+/* ===== Warna & tema ===== */
+:root{
+  --pink:#ffccf8; --pink-on:#fc8cf6; --sky:#96e6ff; --blue:#0000c8;
+  --card:#ffffff; --ink:#111111; --muted:#5f6b7a; --row:#96e6ff; --input:#ffffff; --abu:#e9e9ee;
+  --merah:#d62828; --hijau:#1e9e3a; --kuning:#ffdd57; --lime:#9be15d;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --pink:#2c1f33; --pink-on:#9b3f96; --sky:#14222c; --blue:#4a4aee;
+  --card:#1d2c38; --ink:#eef3f6; --muted:#9db0bf; --row:#223646; --input:#263a4a; --abu:#2d4152;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--sky);color:var(--ink);font-size:15px}
+h1{font-size:28px;font-weight:500;margin:0 0 20px}
+h2{font-size:22px;font-weight:500;margin:26px 0 12px}
+h3{font-size:17px;font-weight:600;margin:0 0 12px}
+[hidden]{display:none!important}
+i{display:inline-flex;width:22px;height:22px;flex-shrink:0}
+i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Tombol & input ===== */
+.btn{background:var(--blue);color:#fff;border:0;border-radius:14px;padding:11px 24px;font:600 15px 'Poppins',sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn.abu{background:var(--abu);color:var(--ink)}
+.btn.putih{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.btn.hitam{background:#000;color:#fff;display:inline-flex;gap:8px;align-items:center}
+.pil{width:100%;border:0;border-radius:999px;padding:11px 20px;font:15px 'Poppins',sans-serif;background:var(--input);color:var(--ink)}
+.pil.abu{background:var(--abu)}
+.pil:focus,.cari input:focus{outline:3px solid var(--blue)}
+select.pil{appearance:auto}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;font:500 14px 'Poppins',sans-serif;padding:0}
+[data-theme="dark"] .link{color:#9ab0ff}
+.link.merah{color:var(--merah);margin:4px 0 10px}
+.err{color:var(--merah);margin:0;font-size:13px}
+
+/* ===== Login ===== */
+#login{min-height:100vh;background:linear-gradient(to bottom,var(--pink) 0 22%,var(--sky) 22%);padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.judul-besar{font:400 clamp(34px,6vw,64px)/1.05 'Permanent Marker',cursive;text-align:center;margin:0;
+  background:linear-gradient(90deg,#5a78ff,#ff6bc6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;width:min(940px,100%);background:var(--pink);border-radius:36px;padding:34px;align-items:center}
+.login-kiri{display:flex;flex-direction:column;align-items:center;gap:18px}
+.login-kiri img{width:170px}
+.label-putih{background:#fff;color:#000;border-radius:28px;padding:14px 26px;text-align:center;font-family:Georgia,serif;line-height:1.5}
+.login-kanan{background:#fff;color:#000;border-radius:36px;padding:26px 36px 34px;display:flex;flex-direction:column;gap:14px}
+.login-kanan h2{text-align:center;font:700 38px Georgia,serif;margin:0 0 6px}
+.login-kanan .pil{background:#a8a8a8;color:#000}
+.login-kanan .pil::placeholder{color:#555}
+.login-kanan .btn{margin:10px auto 0;width:78%;border-radius:999px;padding:14px;font-size:22px;font-family:Georgia,serif}
+.pw{position:relative}.pw .pil{padding-right:48px}
+.mata{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#222;cursor:pointer;padding:0}
+
+/* ===== Layout aplikasi ===== */
+#sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:var(--pink);z-index:20;transition:transform .2s}
+.brand{display:flex;gap:10px;align-items:center;padding:14px 12px;border-bottom:3px solid var(--ink);font:500 16px/1.3 Georgia,serif}
+.brand img{width:56px}
+nav{padding:8px}
+nav a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;cursor:pointer;font-size:16px;margin-bottom:4px;user-select:none}
+nav a:hover{background:rgba(255,255,255,.45)}
+nav a.on{background:var(--pink-on)}
+nav a i{width:26px;height:26px}
+main{margin-left:240px;min-height:100vh;transition:margin .2s}
+.sb-hide #sidebar{transform:translateX(-100%)}.sb-hide main{margin-left:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:3px solid var(--ink);height:72px}
+.topbar button{background:none;border:0;color:var(--ink);cursor:pointer}
+.topbar button i{width:40px;height:40px}
+.admin{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--ink)}.admin i{width:38px;height:38px;color:var(--blue)}
+[data-theme="dark"] .admin i{color:#9ab0ff}
+.page{display:none;padding:26px 30px 50px}.page.on{display:block}
+.baris-judul{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.baris-judul h1,.baris-judul h2,.baris-judul h3{margin-bottom:12px}
+.kanan{text-align:right;margin:6px 0}
+
+/* ===== Dashboard ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:28px}
+.stat{display:flex;align-items:center;gap:14px}
+.stat>i{width:64px;height:64px;color:var(--blue)}.stat>i.hijau{color:var(--hijau)}
+[data-theme="dark"] .stat>i:not(.hijau){color:#9ab0ff}
+.stat div{display:flex;flex-direction:column;text-align:center}.stat b{font:500 28px Georgia,serif}.stat small{font-size:13px}
+.dua{display:grid;grid-template-columns:1fr 1.2fr;gap:22px}.dua.rata{grid-template-columns:1fr 1fr;margin-bottom:22px;align-items:start}
+.card{background:var(--card);border-radius:30px;padding:24px 28px}
+.sampul-baris{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:250px}
+.sampul-baris img{height:200px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.item-pinjam{display:flex;align-items:center;gap:14px;padding:12px 0}
+.item-pinjam>i{width:48px;height:48px}.item-pinjam div{flex:1}.item-pinjam small{color:var(--muted)}
+
+/* ===== Tabel ===== */
+.cari{display:flex;max-width:620px;background:#f6f3e4;color:#222;border-radius:18px;overflow:hidden;margin:0 0 26px}
+.cari input{flex:1;border:0;background:transparent;padding:13px 18px;font:16px 'Poppins',sans-serif;color:#222}
+.cari i{margin:12px 16px;border-left:2px solid #555;padding-left:14px;width:40px}
+.tabel-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;border:2px solid var(--ink);background:var(--row)}
+th,td{border:2px solid var(--ink);padding:10px 12px;text-align:center}
+th{background:var(--card);font-weight:500}
+td .ic{background:none;border:0;cursor:pointer;color:var(--blue);padding:2px 4px}
+td .ic.hapus{color:var(--merah)}[data-theme="dark"] td .ic:not(.hapus){color:#9ab0ff}
+.thumb{width:38px;height:54px;object-fit:cover;border-radius:4px;display:block;margin:auto}
+.thumb.kosong{display:flex;align-items:center;justify-content:center;background:var(--abu);font-size:10px;color:var(--muted)}
+.badge{display:inline-block;padding:6px 22px;border-radius:999px;color:#000}
+.badge.Dipinjam{background:var(--kuning)}.badge.Dikembalikan{background:var(--lime)}
+.teks-Dipinjam{color:var(--merah)}.teks-Dikembalikan{color:#2b2bdc}[data-theme="dark"] .teks-Dikembalikan{color:#9ab0ff}
+.kosong-baris{padding:26px;color:var(--muted)}
+
+/* ===== Form ===== */
+label{display:block;font-size:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 60px;margin-bottom:18px}
+.form-grid.satu{grid-template-columns:1fr;gap:12px;max-width:420px}
+.form-grid label,.kotak label,.blok{display:flex;flex-direction:column;gap:6px}
+.blok{max-width:420px;margin-bottom:10px}.inline{display:flex;gap:14px}
+.detail{display:grid;grid-template-columns:130px 1fr;gap:4px 8px;font-size:18px;margin:0 0 18px}
+.detail dt{font-weight:400}.detail dd{margin:0}.detail dd:before{content:": "}
+.akun{display:flex;gap:24px;align-items:flex-start}
+.avatar{width:110px;height:110px;border-radius:50%;background:#f06cbc;color:#1f2a60;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar i{width:64px;height:64px}
+.baris-tema{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:24px}
+.tema{display:flex;gap:30px;align-items:center;flex-wrap:wrap}.tema label{display:flex;gap:8px;align-items:center;font-weight:600}
+.aksi{display:flex;gap:14px}.aksi.tengah{justify-content:center}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.on{display:flex}
+.kotak{background:var(--card);border-radius:26px;padding:26px;width:min(440px,100%);max-height:92vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.kotak .aksi{justify-content:flex-end;margin-top:6px}
+.kotak.tengah{text-align:center;align-items:center;width:min(560px,100%)}
+.dua-kolom{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cover-box{width:110px;height:150px;border:2px dashed var(--muted);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;text-align:center;font-size:13px;color:var(--muted);padding:6px}
+.cover-box:hover{border-color:var(--pink-on)}.cover-box img{width:100%;height:100%;object-fit:cover}
+.tanya{width:64px;height:64px;border-radius:50%;background:#0a58b8;color:#fff;display:flex;align-items:center;justify-content:center}.tanya i{width:40px;height:40px}
+.garis{border-bottom:3px solid var(--ink);width:100%;padding-bottom:8px;margin:0}
+.info{display:flex;gap:10px;align-items:center;background:var(--abu);border-radius:12px;padding:12px 16px;margin:8px 0 0;font-size:15px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#111;color:#fff;padding:12px 22px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Responsif ===== */
+@media(max-width:860px){
+  main{margin-left:0}
+  body:not(.sb-hide) #sidebar{box-shadow:0 0 30px rgba(0,0,0,.4)}
+  .dua,.dua.rata,.login-wrap,.form-grid{grid-template-columns:1fr}.form-grid{gap:14px}
+  .page{padding:20px 16px 40px}
+}
+.profil{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:140px}.profil span{color:var(--muted)}
+.detail{align-items:center}
